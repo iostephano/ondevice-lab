@@ -2,7 +2,7 @@
 
 Take a PyTorch model to an iOS or macOS app with Core ML, from Claude Code. The plugin converts the model, compresses it, checks that the numbers still match PyTorch, measures size and latency on your Mac, and writes the Swift code that loads and runs the model.
 
-It is for iOS and macOS developers who have a PyTorch model and want to know which Core ML variant is safe to ship. It is version 0.1.0, an early version. It supports Core ML with PyTorch models only. Support for Core AI is planned for a later version.
+It is for iOS and macOS developers who have a PyTorch model and want to know which Core ML variant is safe to ship. This is an early version (0.1). It supports Core ML with PyTorch models only. Support for Core AI is planned for a later version.
 
 ## What you need
 
