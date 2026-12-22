@@ -8,7 +8,7 @@ It is for iOS and macOS developers who have a PyTorch model and want to know whi
 
 - A Mac with Apple silicon, macOS and Claude Code. Measurements need macOS.
 - A Python environment of your own with torch, coremltools and scikit-learn. You choose it in the plugin's Python setting, which Claude Code asks for when you enable the plugin. The plugin does not create or change that environment and does not download models.
-- Step-by-step setup is in the [setup guide](https://github.com/iostephano/ios-claude-plugins/blob/main/docs/ondevice-lab.md).
+- Step-by-step setup is in the [setup guide](https://github.com/iostephano/ondevice-lab/blob/main/docs/ondevice-lab.md).
 
 ## Use
 
@@ -45,7 +45,7 @@ Files are created in a folder named `ondevice-lab-output` inside your current pr
 
 ## Privacy
 
-The plugin collects and sends no data. See the [privacy policy](https://github.com/iostephano/ios-claude-plugins/blob/main/PRIVACY.md).
+The plugin collects and sends no data. See the [privacy policy](https://github.com/iostephano/ondevice-lab/blob/main/PRIVACY.md).
 
 ## License
 

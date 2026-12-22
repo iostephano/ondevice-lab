@@ -30,14 +30,7 @@ jobs:
           node-version: "22"
       - run: npm install -g @anthropic-ai/claude-code@2.1.334
       - run: claude plugin validate .
-      - run: claude plugin validate ./plugins/ios-reviewers --profile directory
       - run: claude plugin validate ./plugins/ondevice-lab --profile directory
-
-  swift-fixtures:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - run: scripts/typecheck-swift.sh
 
   secrets:
     runs-on: ubuntu-latest

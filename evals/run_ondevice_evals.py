@@ -38,7 +38,7 @@ TIMEOUT_SECONDS = 1800
 HOME_PATH_RE = re.compile(r"(?:/Users|/home)/[^/\s]+")
 MCP_SERVER_PERMISSION = "mcp__plugin_ondevice-lab_ondevice-lab"
 # The plugin id depends on how the plugin is loaded, so the settings file lists every spelling.
-PLUGIN_IDS = ("ondevice-lab", "ondevice-lab@inline", "ondevice-lab@ios-claude-plugins")
+PLUGIN_IDS = ("ondevice-lab", "ondevice-lab@inline", "ondevice-lab@ondevice-lab")
 ALLOWED_TOOLS = (MCP_SERVER_PERMISSION, "Read", "Grep", "Glob", "LS")
 
 

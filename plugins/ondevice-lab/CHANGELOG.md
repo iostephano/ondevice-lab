@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-12-22
+
+- The plugin now lives in its own repository, iostephano/ondevice-lab. The marketplace is named ondevice-lab, so the plugin installs as ondevice-lab@ondevice-lab. The tools are unchanged.
+
 ## 0.1.0 - 2026-12-22
 
 - Plugin manifest, the `ml_python` setting and the local MCP server entry.

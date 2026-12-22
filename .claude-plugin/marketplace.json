@@ -1,16 +1,11 @@
 {
-  "name": "ios-claude-plugins",
-  "description": "Claude plugins for iOS development",
+  "name": "ondevice-lab",
+  "description": "Take PyTorch models to Core ML on your Mac",
   "owner": {
     "name": "Stephano Portella",
     "url": "https://github.com/iostephano"
   },
   "plugins": [
-    {
-      "name": "ios-reviewers",
-      "source": "./plugins/ios-reviewers",
-      "description": "Specialized read-only reviewers for iOS code changes: Swift 6 concurrency, SwiftUI performance, accessibility and security."
-    },
     {
       "name": "ondevice-lab",
       "source": "./plugins/ondevice-lab",

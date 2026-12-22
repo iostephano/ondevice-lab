@@ -7,8 +7,8 @@ Details for the [ondevice-lab plugin](../plugins/ondevice-lab/README.md): how to
 ### Install
 
 ```bash
-claude plugin marketplace add iostephano/ios-claude-plugins
-claude plugin install ondevice-lab@ios-claude-plugins
+claude plugin marketplace add iostephano/ondevice-lab
+claude plugin install ondevice-lab@ondevice-lab
 ```
 
 ### Create the ML environment

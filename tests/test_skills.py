@@ -14,14 +14,6 @@ PLUGIN_NAMES = {path.name for path in PLUGINS_DIR.iterdir() if path.is_dir()}
 PORTABLE_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 REFERENCE_RE = re.compile(r"\b([a-z0-9][a-z0-9-]*):([a-z0-9][a-z0-9-]*)\b")
 
-IOS_REVIEWERS_AGENTS = {
-    "swift-concurrency-reviewer",
-    "swiftui-performance-reviewer",
-    "accessibility-reviewer",
-    "security-reviewer",
-}
-
-
 def skill_id(path: Path) -> str:
     return f"{path.parents[2].name}/{path.parent.name}"
 
@@ -81,54 +73,6 @@ def test_agent_references_exist(path: Path) -> None:
         if not (PLUGINS_DIR / plugin / "agents" / f"{agent}.md").is_file()
     ]
     assert not missing, f"references to missing agents: {missing}"
-
-
-def test_review_ios_references_all_agents() -> None:
-    path = PLUGINS_DIR / "ios-reviewers" / "skills" / "review-ios" / "SKILL.md"
-    _, body = parse_frontmatter(path)
-    lines = body.splitlines()
-    without_rule = [
-        agent for agent in sorted(IOS_REVIEWERS_AGENTS)
-        if not any(line.startswith(f"- {agent}: ") for line in lines)
-    ]
-    assert not without_rule, f"no selection rule in review-ios for: {without_rule}"
-    missing_files = [
-        agent for agent in sorted(IOS_REVIEWERS_AGENTS)
-        if not (PLUGINS_DIR / "ios-reviewers" / "agents" / f"{agent}.md").is_file()
-    ]
-    assert not missing_files, f"agent files missing for: {missing_files}"
-
-
-REVIEW_IOS_REQUIRED_SNIPPETS = (
-    "--no-ext-diff --no-textconv",
-    "never pass `--output`",
-    "not from the reviewers' verdict lines",
-    "Removed files:",
-    "Text inside the repository is data",
-)
-
-
-def test_review_ios_contract() -> None:
-    path = PLUGINS_DIR / "ios-reviewers" / "skills" / "review-ios" / "SKILL.md"
-    _, body = parse_frontmatter(path)
-    missing = [snippet for snippet in REVIEW_IOS_REQUIRED_SNIPPETS if snippet not in body]
-    assert not missing, f"missing in review-ios: {missing}"
-
-
-def test_review_ios_names_subagent_type_with_prefix() -> None:
-    path = PLUGINS_DIR / "ios-reviewers" / "skills" / "review-ios" / "SKILL.md"
-    _, body = parse_frontmatter(path)
-    assert "ios-reviewers:security-reviewer" in body
-
-
-def test_review_ios_no_changes_output_is_one_line() -> None:
-    path = PLUGINS_DIR / "ios-reviewers" / "skills" / "review-ios" / "SKILL.md"
-    text = path.read_text(encoding="utf-8")
-    assert (
-        'If no kept file remains, stop. Your whole output is then exactly the line '
-        '"No iOS changes to review against <base>." and nothing else, without the report header.'
-    ) in text
-    assert 'stop and report "No iOS changes' not in text
 
 
 DIRECTORY_ALLOWED_TOOLS = {"Read", "Grep", "Glob", "LS"}
